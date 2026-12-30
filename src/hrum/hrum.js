@@ -225,7 +225,8 @@ function putDown(cancel = false) {
   a.age = 0;
   a.up = quiet ? 0 : a.moved ? min(0.18, distance * 0.17) : min(0.42, distance * 0.24);
   a.twist = quiet ? 0 : (a.x > 0 ? -1 : 1) * (0.35 + random() * 0.59);
-  hit(distance > 0.8 ? 'toss' : 'slurp', 0.49);
+  a.chomp = distance <= 0.8 || quiet;
+  hit(a.chomp ? 'slurp' : 'toss', 0.49);
   flights.push(a);
 }
 function eatFrom(el) {
@@ -283,7 +284,7 @@ function digest(a) {
     react('letter', false);
     if (alphabet === 8) {
       endAt = t;
-      hit('gulp');
+      hit('last');
       return;
     }
     if (ch === '!' && alphabet < 6) say('зачем орать?');
@@ -307,7 +308,7 @@ function react(name, show = true) {
     spit('pop', mouth.x, mouth.y, 0, 0, 0.96, cream, 0.5);
   }
   if (name === 'friend') {
-    hit('pop');
+    hit('friend');
     waveBeat = t;
     burst(0, -0.51, 24);
   }
@@ -516,13 +517,14 @@ function tick(now) {
     apex = 1;
     const noises = {
       burger: 'bounce',
-      disco: 'magic',
-      mushroom: 'magic',
+      disco: 'disco',
+      mushroom: 'split',
       bomb: 'boom',
       chili: 'fire',
-      lemon: 'croak',
+      lemon: 'sour',
       ice: 'freeze',
-      donut: 'pop',
+      donut: 'donut',
+      fly: 'fly',
       star: 'magic',
       soda: 'belch',
     };

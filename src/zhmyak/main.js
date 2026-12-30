@@ -51,7 +51,9 @@ prefers.addEventListener('change', (e) => {
   bits.length = 0;
 });
 const { min, max, hypot, exp, abs, cos, sin, random } = Math;
-const hit = (id, amt) => window.foley.hit(id, amt);
+const voicePitch = [1, 0.8, 1.17, 0.91];
+const hit = (id, amt, pitch = 1) => window.foley.hit(id, amt, pitch);
+const speak = (id, amt) => hit(id, amt, voicePitch[s.index]);
 let W, H, R, cx, cy, dpr, headline;
 const mix = (a, b, f) => a + (b - a) * f;
 const rect = $('#mascot');
@@ -212,7 +214,7 @@ function setCast(id) {
 }
 function another() {
   if (change) return;
-  release();
+  release(true);
   preview = -1;
   change = { time: t, done: false };
   idle = 0;
@@ -232,12 +234,12 @@ function swap() {
   s.sleep = s.yawn = s.sneeze = 0;
   for (const a of [X, Y, roll, jump, squash, pop]) a.n = a.v = 0;
   say(cast[id].intro, 4);
-  hit('pop');
+  speak('hello');
   explode(0, 0, 22);
 }
 function select(id) {
   if (change) return;
-  release();
+  release(true);
   zapped = false;
   preview = -1;
   tool = id;
@@ -245,14 +247,14 @@ function select(id) {
   target.style.cursor = 'var(--' + id + ')';
   idle = 0;
   buttons.forEach((btn) => btn.setAttribute('aria-pressed', btn.dataset.tool === id));
-  hit('select');
+  if (id !== 'grab' && id !== 'zap') hit('select');
   say(toolText[id], 3.6);
   wave(0.38);
   preview = t;
   if (id === 'grab') {
     squash.v = 4.2;
     jump.v = -2.6;
-    hit('tap', 0.38);
+    hit('pop', 0.38);
   }
   if (id === 'comb') swirl(0.25, -0.4);
   if (id === 'zap') hit('zap', 0.25);
@@ -283,27 +285,26 @@ function begin(x, y, id) {
     wave(0.65);
     squash.v = 5.1;
     jump.v = -2;
-    hit('tap', 0.83);
     if (count % 4 === 0 || (s.index === 2 && count % 2 === 0)) {
       s.bite = 1;
       s.biteAt = t;
-      hit('bite');
+      speak('bite');
       say('кусь!');
       pop.v = 4.6;
       explode((x - cx) / R, (y - cy) / R, 8);
-    }
+    } else speak('tap', 0.77);
   } else if (tool === 'comb') {
     swirl((x - cx) / R, (y - cy) / R);
-    hit('pop', 0.35);
+    speak('content', 0.5);
   } else if (tool === 'zap') {
     wave(0.65);
     hit('zap', 0.75);
   } else {
     wave(0.38);
-    hit('grab', 0.55);
+    speak('gust', 0.61);
   }
 }
-function release() {
+function release(silent = false) {
   if (!holding) return;
   const life = t - busy,
     id = holding.id;
@@ -317,13 +318,13 @@ function release() {
     X.v = clamp(X.v * 0.2 - X.n * 4.2, -8, 8);
     Y.v = clamp(Y.v * 0.2 - Y.n * 4.2, -6, 6);
     if (dist > 0.19) {
-      hit('boing');
+      if (!silent) hit('boing', min(0.85, 0.49 + dist * 0.19), 0.86 + min(0.32, dist * 0.15));
       squash.v = -4.8;
       explode(X.n, Y.n, 13);
       wave(1);
       say('я не рогатка!');
     } else {
-      hit('release', 0.67);
+      if (!silent && life > 0.15 && t - (s.biteAt ?? -1) > 0.29) hit('release', 0.46);
       jump.v = life < 0.15 ? -3.5 : -5;
       squash.v = life < 0.12 ? 4 : -3;
       explode(X.n, Y.n, 5);
@@ -333,7 +334,7 @@ function release() {
     if (tool === 'comb') swirl((ptr.x - cx) / R, (ptr.y - cy) / R);
     if (tool === 'wind') {
       jump.v = -3.7;
-      hit('boing', 0.36);
+      if (!silent && life > 0.38) hit('release', 0.36);
     }
     if (tool === 'zap' && !zapped) explode(X.n, Y.n, 8);
   }
@@ -366,7 +367,7 @@ target.addEventListener('pointerdown', (e) => {
 });
 for (const event of ['pointercancel', 'pointerup', 'lostpointercapture'])
   target.addEventListener(event, (e) => {
-    if (holding && holding.id === e.pointerId) release();
+    if (holding && holding.id === e.pointerId) release(event !== 'pointerup');
   });
 target.addEventListener('click', (e) => {
   if (e.detail === 0 && !holding && t - busy > 0.08) {
@@ -386,7 +387,7 @@ $('#audio').addEventListener('click', (e) => {
   btn.querySelector('span').textContent = on ? 'Звук вкл.' : 'Звук выкл.';
 });
 $('#info').addEventListener('click', () => {
-  release();
+  release(true);
   help.showModal();
   hit('pop', 0.38);
 });
@@ -404,7 +405,7 @@ help.addEventListener('close', () => {
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || help.open) return;
   if (e.code === 'Escape') {
-    release();
+    release(true);
     return;
   }
   if (e.code === 'Space' || (e.code === 'Enter' && e.target === target)) e.preventDefault();
@@ -423,7 +424,7 @@ window.addEventListener('keyup', (e) => {
   }
 });
 function reset() {
-  release();
+  release(true);
   preview = -1;
   hover = -1;
   ptr.inside = false;
@@ -515,7 +516,7 @@ function animate(now) {
     zapped = true;
     lastPop = t;
     wave(1.5);
-    hit('sneeze');
+    speak('discharge');
     jump.v = -6.8;
     pop.v = 7.1;
     explode(X.n, Y.n, 38, 'confetti');
@@ -533,12 +534,13 @@ function animate(now) {
       zapped && id === 'zap'
         ? 0
         : grab
-          ? min(0.48, hypot(ptr.vx, ptr.vy) * 0.35)
+          ? min(0.8, hypot(ptr.vx, ptr.vy) * 0.53 + min(0.24, hypot(X.n, Y.n) * 0.22))
           : id === 'zap'
             ? min(0.78, 0.25 + age * 0.42)
             : id === 'comb'
               ? min(0.84, 0.35 + hypot(ptr.vx, ptr.vy))
               : 0.64,
+      grab ? min(1, hypot(X.n, Y.n) * 0.83) : undefined,
     );
   }
   if (zap > 0.15 && !quiet && random() < dt * 22) {
@@ -589,7 +591,7 @@ function animate(now) {
     if (idle >= 24) {
       jump.v = -4.4;
       explode(0, 0, 8);
-      hit('sneeze', 0.47);
+      speak('sneeze', 0.47);
       idle = 0;
     }
   }

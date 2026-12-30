@@ -1,183 +1,240 @@
 'use strict';
 (() => {
-  const water = [1, 0.088, 0.021],
-    wood = [0.82, 0.31, 0.138],
-    throat = [0.54, 0.41, 0.33];
+  const call = (clip, gain = 0.45, speed = 1, at = 0) => ({ clip, gain, speed, at });
+  const drop = (hz, ms, gain, at = 0) => ({
+    hz,
+    ms,
+    gain,
+    at,
+    attack: 5,
+    hold: 9,
+    tone: [1, 0.105, 0.022],
+  });
+  const knock = (hz, ms, gain, at = 0, bend = 0.72) => ({
+    hz,
+    ms,
+    gain,
+    at,
+    bend,
+    attack: 4,
+    decay: 3.64,
+    tone: [0.88, 0.41, 0.205],
+  });
+  const thud = knock([235, 131, 96], 167, 0.203, 3, 0.39);
+  const crunch = (scale) => [
+    thud,
+    ...[0, 17, 39, 87, 103, 139].map((at, i) => {
+      const base = scale * [415, 665, 364, 487, 274, 573][i];
+      return {
+        ...knock([base, base * 0.68, base * 0.34], 45 + (i % 3) * 10, 0.128 - (i % 3) * 0.017, at, 1.23),
+        carrier: 1.81,
+      };
+    }),
+  ];
   const effects = {
-    on: {
+    on: { group: 'voice', layers: [call('hic', 0.441, 1.19), drop([218, 113], 117, 0.104)] },
+    grab: { layers: [knock([345, 236, 169], 85, 0.136), knock([561, 468], 48, 0.052, 8, 0.26)] },
+    toss: {
       layers: [
-        { hz: [167, 304, 288], ms: 153, gain: 0.204, hold: 9, tone: water },
-        { hz: [162, 126, 96], ms: 117, gain: 0.104, at: 9 },
+        {
+          hz: [192, 465, 380, 139],
+          ms: 146,
+          gain: 0.141,
+          attack: 24,
+          hold: 24,
+          bend: 0.16,
+          tone: [1, 0.16, 0.048],
+        },
       ],
     },
-    grab: { layers: [{ hz: [175, 262, 235], ms: 119, gain: 0.137, attack: 9, tone: wood }] },
-    toss: {
-      layers: [{ hz: [159, 269, 189, 121], ms: 175, gain: 0.119, attack: 23, hold: 8, tone: water }],
-    },
     slurp: {
-      rest: 0.15,
-      layers: [
-        { hz: [149, 280, 211, 351, 170], ms: 182, gain: 0.146, attack: 15, hold: 54, tone: water },
-        { hz: [258, 133, 98], ms: 114, gain: 0.161, attack: 8, at: 128, tone: wood },
+      rest: 0.13,
+      group: 'tongue',
+      takes: [
+        [call('tongue', 0.365, 1.335), drop([310, 572, 233], 98, 0.159, 43)],
+        [call('glug', 0.37, 1.73), drop([187, 381, 119], 146, 0.144, 57)],
+        [call('tongue', 0.348, 1.26), knock([589, 175, 98], 149, 0.132, 109)],
       ],
     },
     gulp: {
-      rest: 0.115,
-      layers: [
-        {
-          hz: [161, 108, 84, 119],
-          ms: 207,
-          gain: 0.169,
-          attack: 16,
-          hold: 39,
-          tone: throat,
-          wobble: 0.046,
-          flutter: 19,
-        },
-        { hz: [219, 124, 96], ms: 155, gain: 0.171, at: 52, attack: 10 },
-        { hz: [154, 282, 239], ms: 91, gain: 0.093, at: 159, tone: water },
+      rest: 0.122,
+      group: 'meal',
+      takes: [
+        [call('hic', 0.447, 1.36), thud],
+        [call('glug', 0.359, 1.53), drop([191, 107, 84], 139, 0.133, 51)],
+        [call('hic', 0.378, 1.08), knock([214, 156, 94], 143, 0.15, 17, 0.29)],
       ],
     },
     crunch: {
-      rest: 0.102,
-      layers: [
-        { hz: [235, 128, 93], ms: 153, gain: 0.23, attack: 6, tone: wood },
-        { hz: [356, 213, 169], ms: 65, gain: 0.104, attack: 5, at: 33, tone: wood },
-        { hz: [235, 129, 116], ms: 108, gain: 0.158, attack: 7, at: 108, tone: wood },
+      rest: 0.104,
+      group: 'meal',
+      takes: [
+        [...crunch(0.89), call('ka', 0.262, 1.5, 71)],
+        [...crunch(1.13), call('hic', 0.293, 1.49, 76)],
       ],
     },
     croak: {
-      rest: 0.265,
-      layers: [
-        { hz: [160, 97], ms: 72, gain: 0.105, attack: 8, tone: wood },
-        {
-          hz: [109, 194, 171, 158, 124],
-          ms: 356,
-          gain: 0.19,
-          at: 31,
-          attack: 22,
-          hold: 159,
-          tone: throat,
-          flutter: 26,
-          wobble: 0.059,
-        },
-        {
-          hz: [306, 422, 385, 297],
-          ms: 239,
-          gain: 0.049,
-          at: 68,
-          attack: 39,
-          hold: 34,
-          tone: water,
-          flutter: 24,
-          wobble: 0.028,
-        },
+      group: 'voice',
+      rest: 0.264,
+      takes: [
+        [call('ribbit', 0.55, 1.03), drop([171, 96], 118, 0.1)],
+        [call('ka', 0.367, 0.92), call('kwa', 0.395, 1.04, 237)],
+        [call('rasp', 0.426, 1.21)],
       ],
     },
     belch: {
-      rest: 0.48,
-      layers: [
-        {
-          hz: [77, 122, 96, 107, 73, 57],
-          ms: 497,
-          gain: 0.17,
-          attack: 31,
-          hold: 206,
-          tone: throat,
-          flutter: 19,
-          wobble: 0.139,
-        },
-        {
-          hz: [140, 212, 192, 132, 106],
-          ms: 359,
-          gain: 0.072,
-          at: 57,
-          attack: 62,
-          hold: 119,
-          tone: wood,
-          flutter: 16,
-          wobble: 0.1,
-        },
-        { hz: [126, 252, 267], ms: 108, gain: 0.092, at: 436, tone: water },
+      rest: 0.44,
+      group: 'voice',
+      takes: [
+        [call('burp', 0.55, 0.93), drop([102, 81, 55], 186, 0.135, 166), call('hic', 0.325, 1.32, 486)],
+        [call('rasp', 0.429, 1.14), call('glug', 0.246, 1.41, 486)],
       ],
     },
     fire: {
-      rest: 0.36,
+      rest: 0.4,
+      group: 'voice',
       layers: [
         {
-          hz: [87, 146, 99, 118, 79],
-          ms: 482,
-          gain: 0.163,
-          attack: 63,
-          hold: 140,
-          tone: wood,
-          wobble: 0.107,
-          flutter: 17,
+          hz: [91, 162, 118, 94, 63],
+          ms: 535,
+          gain: 0.136,
+          attack: 36,
+          hold: 167,
+          flutter: 19,
+          wobble: 0.143,
+          bend: 1.24,
+          pulse: 0.57,
         },
-        {
-          hz: [137, 111, 78],
-          ms: 314,
-          gain: 0.127,
-          at: 66,
-          attack: 35,
-          tone: throat,
-          wobble: 0.09,
-          flutter: 13,
-        },
-        { hz: [198, 113], ms: 116, gain: 0.078, at: 342, tone: wood },
+        call('ka', 0.411, 1.12),
+        call('kwa', 0.369, 1.34, 194),
+        call('ka', 0.385, 1.5, 334),
       ],
     },
     boom: {
-      rest: 0.345,
+      rest: 0.4,
+      group: 'voice',
       layers: [
-        { hz: [175, 87, 65, 54], ms: 439, gain: 0.235, attack: 8, hold: 25, tone: wood },
-        { hz: [103, 69, 57, 49], ms: 512, gain: 0.137, at: 15, attack: 22, wobble: 0.054, flutter: 15 },
-        { hz: [227, 143, 104], ms: 211, gain: 0.109, at: 71, attack: 10, tone: wood },
+        {
+          hz: [192, 83, 61, 45],
+          ms: 574,
+          gain: 0.279,
+          attack: 5,
+          hold: 19,
+          bend: 1.33,
+          carrier: 2.12,
+          tone: [0.82, 0.35, 0.16],
+        },
+        knock([407, 154, 109], 223, 0.182, 28, 1.59),
+        knock([229, 96], 156, 0.167, 97),
+        call('hic', 0.436, 0.84, 327),
       ],
     },
     freeze: {
-      rest: 0.31,
+      rest: 0.35,
+      group: 'voice',
       layers: [
-        { hz: [281, 255, 236], ms: 198, gain: 0.135, attack: 10, tone: water },
-        { hz: [526, 457], ms: 119, gain: 0.047, at: 6, attack: 10, tone: water },
-        { hz: [397, 362, 338], ms: 158, gain: 0.096, at: 126, tone: water },
-        { hz: [234, 146], ms: 112, gain: 0.085, at: 188 },
+        knock([491, 457], 192, 0.137, 0, 0.3),
+        knock([773, 746], 148, 0.056, 2, 0.09),
+        knock([685, 650], 216, 0.112, 86, 0.35),
+        knock([993, 912], 149, 0.038, 93, 0.1),
+        call('kwa', 0.29, 1.55, 144),
+        call('kwa', 0.277, 1.73, 275),
       ],
     },
-    pop: {
-      layers: [
-        { hz: [188, 355, 407], ms: 111, gain: 0.192, attack: 8, tone: water },
-        { hz: [169, 107], ms: 115, gain: 0.097, at: 6 },
-      ],
-    },
+    pop: { layers: [drop([222, 490, 566], 99, 0.194), drop([175, 114], 99, 0.105, 6)] },
     magic: {
-      rest: 0.42,
+      group: 'voice',
       layers: [
         {
-          hz: [105, 177, 314, 412, 312],
-          ms: 357,
-          gain: 0.131,
-          attack: 66,
-          hold: 81,
-          tone: water,
-          wobble: 0.018,
-          flutter: 11,
+          hz: [141, 193, 415, 556, 323],
+          ms: 337,
+          gain: 0.128,
+          attack: 69,
+          hold: 102,
+          bend: 0.61,
+          flutter: 12,
+          wobble: 0.038,
         },
-        { hz: [162, 271, 316, 355, 202], ms: 228, gain: 0.077, at: 93, attack: 51, tone: water },
-        { hz: [209, 132, 103], ms: 156, gain: 0.139, at: 254, tone: wood },
+        knock([586, 618], 253, 0.086, 72, 0.19),
+        knock([874, 819], 214, 0.061, 84, 0.11),
+        call('pip', 0.254, 1.1, 254),
       ],
     },
     switch: {
       layers: [
-        { hz: [152, 111, 236, 310, 262], ms: 233, gain: 0.153, attack: 21, hold: 73, tone: water },
-        { hz: [196, 121, 89], ms: 118, gain: 0.122, at: 157, tone: wood },
+        knock([268, 192, 142], 143, 0.141),
+        knock([387, 291], 116, 0.129, 64),
+        drop([209, 442, 478], 115, 0.14, 121),
       ],
     },
     bounce: {
+      group: 'voice',
       layers: [
-        { hz: [127, 278, 149, 214, 167, 190], ms: 303, gain: 0.184, attack: 11, hold: 58, tone: wood },
-        { hz: [151, 92, 83], ms: 147, gain: 0.118, attack: 9 },
+        {
+          hz: [128, 336, 152, 284, 163, 201],
+          ms: 338,
+          gain: 0.162,
+          attack: 8,
+          hold: 84,
+          bend: 0.62,
+          carrier: 1.51,
+        },
+        call('burp', 0.335, 1.48, 171),
       ],
+    },
+    sour: {
+      group: 'voice',
+      layers: [call('ka', 0.335, 1.21), call('kwa', 0.315, 1.44, 187), call('rasp', 0.395, 1.57, 324)],
+    },
+    split: {
+      group: 'voice',
+      layers: [call('ribbit', 0.408, 1.08), call('ka', 0.323, 1.45, 319), call('kwa', 0.329, 1.78, 496)],
+    },
+    disco: {
+      group: 'voice',
+      layers: [
+        {
+          hz: [309, 118, 189, 147, 425, 136],
+          ms: 354,
+          gain: 0.158,
+          attack: 11,
+          hold: 182,
+          bend: 1.71,
+          carrier: 2.17,
+          flutter: 17,
+          wobble: 0.078,
+        },
+        call('kwa', 0.35, 1.32, 162),
+        call('ribbit', 0.465, 1.23, 350),
+      ],
+    },
+    donut: {
+      group: 'voice',
+      layers: [drop([212, 489], 113, 0.157), call('pip', 0.36, 0.83, 84), call('peep', 0.281, 1.02, 278)],
+    },
+    fly: {
+      group: 'voice',
+      layers: [
+        {
+          hz: [211, 313, 130, 78],
+          ms: 221,
+          gain: 0.139,
+          bend: 1.5,
+          attack: 19,
+          hold: 116,
+          flutter: 61,
+          wobble: 0.145,
+        },
+        call('hic', 0.416, 1.27, 163),
+      ],
+    },
+    last: {
+      group: 'voice',
+      layers: [call('glug', 0.471, 1.33, 215), drop([167, 83, 49], 214, 0.158, 302)],
+    },
+    friend: {
+      group: 'voice',
+      layers: [call('yip', 0.39, 0.88), call('peep', 0.35, 0.94, 197), call('ribbit', 0.468, 1.25, 469)],
     },
   };
   window.chowSound = window.createToyAudio(effects);
