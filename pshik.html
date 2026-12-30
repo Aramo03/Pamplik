@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#95ebd5" />
+    <title>ПШИК! — Не надувай!</title>
+    <link rel="icon" href="assets/pshik.webp" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="src/pshik/style.css" />
+  </head>
+  <body>
+    <main id="stage" data-phase="idle">
+      <header>
+        <button id="brand" aria-label="Пшик. Пустить пузыри">
+          <svg viewBox="0 0 223 64" aria-hidden="true" fill="currentColor">
+            <path
+              d="M34 1l6 8 10-4 1 10 10 1-4 9 11-2-4 9 3 9-10-2 3 10-11 1-1 9-10-4-6 8-6-8-10 4-1-9-10-1 3-10-8 2 3-9-3-9 10 3-4-10 11-1 1-10 10 4z"
+            />
+            <g fill="#fffdf6">
+              <ellipse cx="24.3" cy="27" rx="8.2" ry="10" />
+              <ellipse cx="42.5" cy="27" rx="8.2" ry="10" />
+            </g>
+            <circle cx="26.2" cy="28" r="5" />
+            <circle cx="40.6" cy="28" r="5" />
+            <ellipse cx="33" cy="42" rx="6" ry="4.4" fill="#ffbd26" />
+            <ellipse cx="33" cy="42" rx="3.1" ry="1.9" />
+            <path
+              d="M74 14h31v36H94V24h-9v26H74zM109 14h10.5v26h4V14H134v26h4V14h10.5v36H109zM153 14h10.2v17l9.1-17h10.1v36h-10V33l-9 17H153zM187 14h11.5v14l7-14h12.2L208 31l10 19h-13l-6.5-14v14H187Z"
+            />
+          </svg>
+        </button>
+        <nav aria-label="Настройки">
+          <a class="pill round" id="home" aria-label="Все игры" href="index.html"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="2" y="13.4" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="13.4" rx="2.6" width="8.6" height="8.6" /></svg
+          ></a>
+          <button id="sound" class="pill" aria-label="Звук" aria-pressed="false">
+            <svg viewBox="0 0 26 26" class="line equal">
+              <path d="M3 11v4" />
+              <path d="M8 7v12" />
+              <path d="M13 3v20" />
+              <path d="M18 8v10" />
+              <path d="M23 11v4" /></svg
+            ><span>Звук выкл.</span>
+          </button>
+          <button class="pill round" id="help" aria-label="Как играть?" aria-haspopup="dialog">?</button>
+        </nav>
+      </header>
+      <div id="sky"></div>
+      <h1 aria-label="Не надувай!" id="title"></h1>
+      <div id="aside">
+        <span id="words">я не шарик!</span>
+        <svg viewBox="0 0 157 85" id="arrow" class="line">
+          <path d="M5 6C18 60 91 65 78 32C66 6 29 65 85 72Q112 75 150 48M126 47Q140 48 151 46L140 71" />
+        </svg>
+      </div>
+      <svg class="defs" width="0" height="0">
+        <defs>
+          <path
+            id="star"
+            d="M24 3Q22 22 3 24Q21 27 24 45Q27 27 45 24Q26 21 24 3Z"
+            fill="#fffdf1"
+            stroke="currentColor"
+            stroke-width="3.1"
+            stroke-linejoin="round"
+          />
+        </defs>
+      </svg>
+      <svg class="spark one" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <svg class="spark two" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <svg class="spark three" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="floor"></div>
+      <div id="anchor"><div id="scale"></div></div>
+      <button id="actor" aria-label="Зажми Пшика, прицелься и отпусти"></button>
+      <div hidden>
+        <img id="skin" src="src/pshik/puffer.webp" alt="" />
+        <img id="fin" src="src/pshik/fin.webp" alt="" />
+        <img id="buddy1" src="assets/zhmyak.webp" alt="" />
+        <img id="buddy2" src="assets/hrum.webp" alt="" />
+      </div>
+      <canvas id="action" aria-hidden="true"></canvas>
+      <section id="orbit" hidden aria-labelledby="orbit-title">
+        <h2 id="orbit-title">Рыба в космосе!</h2>
+        <p id="stats"></p>
+      </section>
+      <footer>
+        <div id="meter" aria-live="polite">
+          <svg class="line" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="17.3" />
+            <circle cx="21" cy="21" r="10" />
+            <circle cx="21" cy="21" r="3.6" fill="currentColor" stroke="none" />
+            <path d="M21 1v7M21 34v7M1 21h7M34 21h7" />
+          </svg>
+          <div>
+            <span>Сбито букв</span><strong><b id="score">0</b> / 10</strong>
+          </div>
+        </div>
+        <button id="pump" aria-keyshortcuts="Space">
+          <span class="liquid"></span>
+          <svg viewBox="0 0 32 32" class="line">
+            <path
+              d="M3 15h22a4.5 4.5 0 1 0-4.5-4.5M6 9h6a3.15 3.15 0 1 0-3.15-3.15M6 21h15a4.1 4.1 0 1 1-4.1 4.1"
+            />
+          </svg>
+          <span id="call">Зажми и отпусти</span>
+        </button>
+        <button id="gas" aria-keyshortcuts="G" title="Сменить газ">
+          <svg viewBox="0 0 28 28" class="line">
+            <path d="M4 12a10 10 0 0 1 17-5l2.8 3M24 4v6h-6M24 16a10 10 0 0 1-17 5l-2.8-3M4 24v-6h6" /></svg
+          ><span id="gasName">Воздух</span>
+        </button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="how">
+      <article>
+        <button id="close" aria-label="Закрыть" class="round pill">
+          <svg viewBox="0 0 24 24" class="line"><path d="M6 6l12 12m0-12L6 18" /></svg>
+        </button>
+        <h2 id="how">Лётная школа</h2>
+        <p><b>Зажми Пшика</b> или жёлтую кнопку. Веди палец или мышь в сторону нужной буквы и отпусти.</p>
+        <p>
+          В полёте <b>нажми в любом месте</b>, чтобы направить его туда. Попробуй сбить все десять букв.
+        </p>
+        <p>
+          Кнопка справа меняет газ. На гелии Пшик всплывает, на турбо разгоняется. А если накачать до 100%…
+        </p>
+        <p class="keys">Пробел — надуть · Стрелки — прицел · G — сменить газ</p>
+        <button id="ok">Пора взлетать</button>
+      </article>
+    </dialog>
+    <script src="src/voices.js"></script>
+    <script src="src/soft-audio.js"></script>
+    <script src="src/pshik/sfx.js"></script>
+    <script src="src/pshik/face.js"></script>
+    <script src="src/pshik/main.js"></script>
+  </body>
+</html>

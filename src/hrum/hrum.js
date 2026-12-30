@@ -161,6 +161,7 @@ function track(e) {
 }
 function pickUp(el, ev) {
   if (!el || guide.open || endAt || hold || el.disabled || el.classList.contains('gone')) return;
+  if (eaten + flights.length >= feastLimit) return;
   const kind = el.dataset.item,
     letter = kind.startsWith('letter'),
     flying = kind === 'fly';
@@ -267,6 +268,10 @@ function digest(a) {
   wobble = 0.176;
   burst(mouth.x, mouth.y, 11, 'crumb', a.letter ? ink : pick([gold, '#ffbc66', cream]), 0.8);
   hit(a.letter || name === 'burger' ? 'crunch' : 'gulp');
+  if (eaten === feastLimit) {
+    bigBite();
+    return;
+  }
   if (a.letter) {
     alphabet++;
     const ch = glyphs[+name.slice(6)][0];
@@ -292,6 +297,8 @@ function digest(a) {
   } else {
     if (!a.flying) seen.add(name);
     react(name);
+    if (eaten === 48) say('всё, я сыт!');
+    if (eaten === 49) say('ещё кусок —\nи я лопну!');
   }
 }
 function react(name, show = true) {
@@ -459,6 +466,10 @@ function tick(now) {
   t += dt;
   last = now;
   idle += dt;
+  if (feast) {
+    feastFrame(dt);
+    return;
+  }
   const damp = (n) => 1 - exp(-dt * n),
     movement = quiet ? 0.12 : 1;
   if (endAt && t - endAt > 0.62) {
@@ -752,6 +763,7 @@ function tick(now) {
     if (k >= 1) {
       flights.splice(i, 1);
       digest(a);
+      if (feast) return;
       continue;
     }
     if (k > 0.22 && !a.chomp) {

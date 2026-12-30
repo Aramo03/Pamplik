@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#c4b0ff" />
-    <title>Pamplik • Жмяк и Хрум</title>
+    <title>Pamplik • Жмяк, Хрум и Пшик</title>
     <link rel="stylesheet" href="assets/fonts.css" />
     <link
       rel="icon"
@@ -18,6 +18,7 @@
         --ink: #17131c;
         --pink: #ffb7d0;
         --lilac: #c4b0ff;
+        --mint: #95ebd5;
         --butter: #ffdf42;
         --paper: #fffdf5;
         --ease: cubic-bezier(0.25, 0.82, 0.25, 1.36);
@@ -40,7 +41,7 @@
       }
       main {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         position: relative;
         isolation: isolate;
         height: 100vh;
@@ -82,37 +83,47 @@
           transform: scaleY(0.06);
         }
       }
-      #divide {
+      .divider {
         position: absolute;
         inset: 0;
         z-index: -1;
         pointer-events: none;
-        overflow: hidden;
+        --amp: min(4.5vw, 7.4vh);
       }
-      #divide::after {
+      .divider::after {
         content: '';
         position: absolute;
-        inset: 0 0 0 calc(50% + 3vw - 1px);
-        background: var(--pink);
+        inset: 0 0 0 calc(var(--axis) + var(--amp) * 0.5 - 1px);
+        background: currentColor;
       }
-      #divide svg {
+      .divider svg {
         position: absolute;
-        left: 47%;
-        width: 6%;
+        left: var(--axis);
+        transform: translateX(-50%);
+        width: var(--amp);
         height: 100%;
-        color: var(--pink);
       }
-      #divide path {
+      .divider path {
         transform-box: view-box;
         transform-origin: 50% 50%;
         transition: transform 0.7s ease;
       }
+      #pink {
+        color: var(--pink);
+        --axis: calc(100% / 3);
+      }
+      #mint {
+        color: var(--mint);
+        --axis: calc(200% / 3);
+      }
       @media (hover: hover) and (pointer: fine) {
-        main:has(.left:hover) #divide path {
-          transform: translateX(10%);
+        main:has(.left:hover) #pink path,
+        main:has(.middle:hover) #mint path {
+          transform: translateX(12%);
         }
-        main:has(.right:hover) #divide path {
-          transform: translateX(-10%);
+        main:has(.middle:hover) #pink path,
+        main:has(.right:hover) #mint path {
+          transform: translateX(-12%);
         }
       }
       a {
@@ -130,9 +141,9 @@
         pointer-events: none;
       }
       h2 {
-        width: min(79cqw, 65cqh);
-        height: min(24cqw, 18cqh);
-        top: 15.7%;
+        width: min(83cqw, 62cqh);
+        height: min(27.8cqw, 17cqh);
+        top: 16.5%;
         left: 50%;
         transform: translateX(-50%);
       }
@@ -171,14 +182,22 @@
         transform: translate(-50%, -50%);
       }
       .portrait {
-        top: 53.5%;
-        width: min(70cqw, 49cqh);
+        top: 53.2%;
+        width: min(74cqw, 47cqh);
         aspect-ratio: 1;
         perspective: 90cqh;
       }
+      .middle .portrait {
+        width: min(84cqw, 56cqh);
+        top: 54.4%;
+      }
       .right .portrait {
-        width: min(81cqw, 58cqh);
-        top: 54.5%;
+        width: min(85cqw, 56cqh);
+        top: 53.5%;
+      }
+      .right :is(.float, .shadow div) {
+        animation-delay: -2.9s;
+        animation-duration: 5.2s;
       }
       .float,
       .face,
@@ -192,7 +211,7 @@
         animation: float 4.3s ease-in-out infinite;
         transform-origin: center;
       }
-      .right :is(.float, .shadow div) {
+      .middle :is(.float, .shadow div) {
         animation-delay: -1.75s;
         animation-duration: 4.7s;
       }
@@ -207,12 +226,15 @@
         background: radial-gradient(circle closest-side, #fa560e 60%, transparent 77%);
       }
       .shadow {
-        top: 77.9%;
-        width: min(51cqw, 36cqh);
-        height: 6.7cqh;
+        top: calc(54.8% + min(35cqw, 22.4cqh));
+        width: min(54cqw, 36cqh);
+        height: min(9.5cqw, 6.7cqh);
       }
-      .right .shadow {
-        width: min(63cqw, 45cqh);
+      .middle .shadow {
+        width: min(68cqw, 44cqh);
+      }
+      .right .shadow > div:first-child {
+        background: radial-gradient(ellipse closest-side, #11545d60, #17695729 52%, transparent);
       }
       .shadow div {
         width: 100%;
@@ -242,9 +264,9 @@
         }
       }
       .cta {
-        top: 87.6%;
+        top: 86%;
         letter-spacing: -0.037em;
-        font-size: clamp(16px, min(3.9cqw, 2.35cqh), 28px);
+        font-size: clamp(15px, min(4.75cqw, 2.5cqh), 28px);
         line-height: 1;
         white-space: nowrap;
       }
@@ -280,8 +302,8 @@
         outline-offset: 8px;
       }
       .doodles {
-        width: min(92cqw, 73cqh);
-        height: min(65cqw, 48cqh);
+        width: min(95cqw, 65cqh);
+        height: min(72cqw, 47cqh);
         top: 53.5%;
         left: 50%;
         transform: translate(-50%, -50%);
@@ -297,53 +319,98 @@
         animation-delay: -1.35s;
       }
       .doodles .rays {
-        top: 10%;
-        right: 12%;
-        width: 10.5%;
+        top: 4%;
+        right: 8%;
+        width: 10%;
         animation-name: wiggle;
         transform-origin: 8% 90%;
       }
       .left .large {
         width: 7.5%;
-        left: 4%;
-        top: 28%;
+        left: 3%;
+        top: 23%;
         rotate: -9deg;
       }
       .left .small {
         width: 4.1%;
-        left: 12%;
-        top: 40%;
+        left: 8.5%;
+        top: 35%;
       }
       .left .extra {
-        width: 5%;
-        right: 3%;
-        bottom: 13%;
+        width: 5.8%;
+        right: 5%;
+        bottom: 15%;
         rotate: 13deg;
       }
-      .right .large {
-        width: 6.5%;
-        left: 1.4%;
-        bottom: 21%;
+      .middle .large {
+        width: 6.8%;
+        left: 2.6%;
+        top: 26%;
         rotate: -12deg;
       }
-      .right .small {
-        width: 4%;
-        left: 8%;
-        bottom: 16%;
+      .middle .small {
+        width: 4.2%;
+        left: 10.2%;
+        top: 18%;
         rotate: 8deg;
       }
-      .right .extra {
+      .middle .extra {
         width: 5.7%;
-        right: 2%;
-        bottom: 24%;
+        right: 3%;
+        bottom: 4.2%;
         rotate: 10deg;
       }
       .doodles .fly {
-        width: 8.8%;
-        top: 15%;
-        right: 4%;
+        width: 9.2%;
+        top: 6.5%;
+        right: 10%;
         animation-name: buzz;
         animation-duration: 4.8s;
+      }
+      .right .large {
+        width: 6.8%;
+        left: 7%;
+        bottom: 10%;
+        rotate: -12deg;
+      }
+      .right .small {
+        width: 4.2%;
+        right: 16%;
+        bottom: 10%;
+        rotate: 8deg;
+      }
+      .right .extra {
+        width: 6%;
+        right: 8%;
+        bottom: 18%;
+        rotate: 10deg;
+      }
+      .doodles .bubbles {
+        top: 5%;
+        left: 5%;
+        width: 14%;
+        animation-name: bob;
+        animation-duration: 3.6s;
+      }
+      .doodles .bubbles circle {
+        fill: #d5fff7;
+        stroke: currentColor;
+        stroke-width: 2.8;
+      }
+      .doodles .bubbles path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-10%) rotate(4deg);
+        }
       }
       .fly .wings {
         animation: flap 0.14s linear alternate infinite;
@@ -430,113 +497,183 @@
         box-shadow: 0 0.04em 0 var(--ink);
         transition-duration: 0.09s;
       }
-      @media (max-aspect-ratio: 9/10) {
-        main {
-          grid-template-columns: 1fr;
-          grid-template-rows: 1fr 1fr;
-          min-height: 555px;
-        }
-        #brand {
-          width: clamp(96px, 13vh, 153px);
-          top: max(2%, env(safe-area-inset-top));
-        }
-        #divide::after {
-          inset: calc(50% + 3vw - 1px) 0 0;
-        }
-        #divide svg {
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%) rotate(90deg);
-          height: 100vw;
-          width: 6vw;
-        }
-        .cta {
-          font-size: clamp(15px, min(4.1cqw, 3.8cqh), 23px);
-        }
-        .cta > span {
-          height: 2.8em;
-          min-width: 10em;
-          gap: 0.82em;
-        }
+      @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
         h2 {
-          top: 16.7%;
-          height: 17.1cqh;
-          width: min(77cqw, 60cqh);
-        }
-        .left .portrait,
-        .left .doodles {
-          top: 54.9%;
-        }
-        .right h2 {
-          top: 9.3%;
-        }
-        .right .portrait,
-        .right .doodles {
-          top: 49.8%;
-        }
-        .right .shadow {
-          top: 73%;
-        }
-        .right .cta {
-          top: 84.9%;
-        }
-        .left .cta {
-          top: 88.4%;
-        }
-        .right .portrait {
-          width: min(81cqw, 61cqh);
-        }
-        .right .doodles {
-          width: min(93cqw, 77cqh);
-        }
-      }
-      @media (max-height: 700px) and (max-aspect-ratio: 9/10) {
-        #brand {
-          width: 90px;
+          top: 20%;
+          height: 29cqw;
         }
         .cta {
-          font-size: 14px;
-        }
-        .left .shadow {
-          top: 78.7%;
+          top: 80.7%;
         }
       }
-      @media (max-height: 480px) and (min-aspect-ratio: 9/10) {
+      @media (min-aspect-ratio: 19/10) {
+        .doodles .bubbles {
+          top: 11.5%;
+          left: 2%;
+        }
+        .doodles .rays {
+          top: 11%;
+          right: 6.8%;
+        }
+        .doodles .fly {
+          top: 13%;
+          right: 9.1%;
+        }
+      }
+      @media (max-height: 480px) and (min-aspect-ratio: 1/1),
+        (min-aspect-ratio: 1/1) and (max-width: 624px) {
         #brand {
           width: 94px;
           top: 3%;
         }
         .cta {
-          font-size: 14px;
+          font-size: min(14px, 6.86cqw);
         }
         .cta > span {
           height: 2.85em;
+          min-width: 10.15em;
+          padding: 0 1em;
+          gap: 0.65em;
         }
       }
-      @media (min-aspect-ratio: 91/100) and (max-aspect-ratio: 5/4) {
+      @media (max-aspect-ratio: 1/1), (max-width: 535px) and (min-height: 475px) {
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: repeat(3, 1fr);
+          min-height: 450px;
+        }
+        #brand {
+          width: clamp(86px, min(30vw, 13.7dvh), 155px);
+          top: max(1.9%, env(safe-area-inset-top));
+        }
+        .divider {
+          --amp: min(6.8vw, 4.1dvh);
+        }
+        .divider::after {
+          inset: calc(var(--axis) + var(--amp) * 0.5 - 1px) 0 0;
+        }
+        .divider svg {
+          left: 50%;
+          top: var(--axis);
+          height: 100vw;
+          transform: translate(-50%, -50%) rotate(90deg);
+        }
+        a {
+          --text-x: 25.5%;
+          --pet-x: 73.7%;
+          --center: 50%;
+        }
+        .left {
+          --center: 57.7%;
+        }
+        .middle {
+          --text-x: 74.5%;
+          --pet-x: 26.5%;
+        }
+        .right {
+          --center: 48.4%;
+        }
+        h2,
+        .cta {
+          left: var(--text-x);
+        }
         h2 {
-          height: 16.2cqh;
-          top: 17.4%;
+          top: calc(var(--center) - 12.2cqh);
+          transform: translate(-50%, -50%);
+          height: min(14cqw, 22cqh);
+          width: min(41cqw, 71cqh);
+        }
+        .cta {
+          top: calc(var(--center) + 11.9cqh);
+          font-size: clamp(13px, min(4.1cqw, 6.6cqh), 24px);
+        }
+        .cta > span {
+          height: 2.82em;
+          min-width: 9.55em;
+          gap: 0.6em;
+          padding: 0 0.94em;
+        }
+        .portrait,
+        .middle .portrait,
+        .right .portrait,
+        .doodles {
+          top: var(--center);
+          left: var(--pet-x);
         }
         .portrait {
-          width: 76cqw;
+          width: min(45.5cqw, 61cqh);
+        }
+        .middle .portrait {
+          width: min(48cqw, 76cqh);
         }
         .right .portrait {
-          width: 86cqw;
+          width: min(48.5cqw, 76cqh);
         }
-        .right .small {
-          display: none;
+        .shadow,
+        .middle .shadow {
+          top: calc(var(--center) + min(21.8cqw, 30cqh));
+          left: var(--pet-x);
+          height: 8cqh;
+          width: min(35cqw, 56cqh);
+        }
+        .doodles {
+          width: min(50cqw, 76cqh);
+          height: min(50cqw, 66cqh);
+        }
+        .left .large {
+          left: 3%;
+          top: 14%;
         }
         .left .small {
-          left: 7%;
-          top: 41%;
+          left: 11%;
+          top: 8%;
+        }
+        .left .extra {
+          bottom: 9%;
+          right: 8%;
+        }
+        .doodles .rays {
+          top: 3%;
+          right: 9%;
+        }
+        .middle .large {
+          top: 17%;
+          left: 1%;
+        }
+        .middle .small {
+          top: 9%;
+          left: 8%;
+        }
+        .middle .extra {
+          right: 1%;
+          bottom: 1%;
+        }
+        .doodles .fly {
+          top: 2%;
+          right: 7%;
         }
         .right .large {
-          left: 0;
-          bottom: 24%;
+          left: 5%;
+          bottom: 5%;
         }
-        .shadow {
-          top: 75.6%;
+        .right .small {
+          right: 9%;
+          bottom: 3%;
+        }
+        .right .extra {
+          right: 3%;
+          bottom: 9%;
+        }
+        .doodles .bubbles {
+          top: 3%;
+          left: 3%;
+        }
+      }
+      @media (max-width: 360px) and (orientation: portrait) {
+        .cta > span {
+          min-width: 9.3em;
+          padding: 0 0.75em;
+          gap: 0.5em;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -597,10 +734,17 @@
           </g>
         </svg>
       </h1>
-      <div id="divide" aria-hidden="true">
+      <div id="pink" class="divider" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none">
           <path
             d="M50 0C8 5.56 8 11.11 50 16.67S92 27.78 50 33.33S8 44.44 50 50S92 61.11 50 66.67S8 77.78 50 83.33S92 94.44 50 100H128V0Z"
+          />
+        </svg>
+      </div>
+      <div id="mint" class="divider" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path
+            d="M50 0C92 5.56 92 11.11 50 16.67S8 27.78 50 33.33S92 44.44 50 50S8 61.11 50 66.67S92 77.78 50 83.33S8 94.44 50 100H128V0Z"
           />
         </svg>
       </div>
@@ -654,7 +798,7 @@
           ></span>
         </div>
       </a>
-      <a href="hrum.html" class="right" aria-label="Хрум — Накормить">
+      <a href="hrum.html" class="middle" aria-label="Хрум — Накормить">
         <h2 aria-label="Хрум">
           <svg viewBox="0 0 516 149" preserveAspectRatio="none" aria-hidden="true">
             <path d="M3 5H51L67 46L84 5H131L94 73L132 144H83L67 101L50 144H2L40 73Z" />
@@ -703,6 +847,40 @@
         <div class="cta">
           <span
             >Накормить <svg viewBox="0 0 26 26" aria-hidden="true"><use href="#arrow" /></svg
+          ></span>
+        </div>
+      </a>
+      <a href="pshik.html" class="right" aria-label="Пшик — Надуть">
+        <h2 aria-label="Пшик">
+          <svg viewBox="0 0 538 149" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 144V5H114V144H72V42H46V144Z" />
+            <path d="M124 5H163V107H183V5H222V107H242V5H281V144H124Z" />
+            <path d="M291 5H331V75L362 5H402V144H362V74L331 144H291Z" />
+            <path d="M412 5H454V62L482 5H531L493 72L533 144H482L454 89V144H412Z" />
+          </svg>
+        </h2>
+        <div class="shadow"><div></div></div>
+        <div class="doodles" aria-hidden="true">
+          <svg class="large" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="small" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="extra" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="bubbles" viewBox="0 0 68 85">
+            <circle cx="18" cy="34" r="15" />
+            <circle cx="45" cy="63" r="9.5" />
+            <circle cx="51" cy="9" r="6" />
+            <path d="M10 34Q10 28 17 26M40 63Q40 60 44 59" />
+          </svg>
+        </div>
+        <div class="portrait">
+          <div class="float">
+            <div class="face">
+              <img src="assets/pshik.webp" alt="" draggable="false" width="640" height="640" />
+            </div>
+          </div>
+        </div>
+        <div class="cta">
+          <span
+            >Надуть <svg viewBox="0 0 26 26" aria-hidden="true"><use href="#arrow" /></svg
           ></span>
         </div>
       </a>
