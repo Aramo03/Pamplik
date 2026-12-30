@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#c4b0ff" />
+    <title>Pamplik • Жмяк и Хрум</title>
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffdf42'/%3E%3Cpath d='M15 55V9H35C58 9 58 43 35 43H30V55Z' fill='%2317131c'/%3E%3Ccircle cx='34' cy='25' r='8' fill='white'/%3E%3Ccircle cx='37' cy='27' r='4' fill='%2317131c'/%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #17131c;
+        --pink: #ffb7d0;
+        --lilac: #c4b0ff;
+        --butter: #ffdf42;
+        --paper: #fffdf5;
+        --ease: cubic-bezier(0.25, 0.82, 0.25, 1.36);
+      }
+      body,
+      h1,
+      h2 {
+        margin: 0;
+      }
+      body {
+        color: var(--ink);
+        background: var(--lilac);
+        font:
+          800 18px Manrope,
+          Arial,
+          sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        position: relative;
+        isolation: isolate;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 310px;
+        overflow: hidden;
+      }
+      svg {
+        display: block;
+        overflow: visible;
+        fill: currentColor;
+      }
+      #brand {
+        position: absolute;
+        top: max(env(safe-area-inset-top), 3.8%);
+        left: 50%;
+        width: clamp(108px, min(19vh, 20vw), 240px);
+        z-index: 2;
+        transform: translateX(-50%) rotate(-4deg);
+        pointer-events: none;
+      }
+      #brand svg {
+        width: 100%;
+        filter: drop-shadow(0 2px 0 var(--ink));
+      }
+      #brand .wink {
+        transform-origin: center;
+        transform-box: fill-box;
+        animation: blink 6s infinite;
+      }
+      @keyframes blink {
+        0%,
+        73%,
+        77%,
+        100% {
+          transform: scaleY(1);
+        }
+        75% {
+          transform: scaleY(0.06);
+        }
+      }
+      #divide {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #divide::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 0 calc(50% + 3vw - 1px);
+        background: var(--pink);
+      }
+      #divide svg {
+        position: absolute;
+        left: 47%;
+        width: 6%;
+        height: 100%;
+        color: var(--pink);
+      }
+      #divide path {
+        transform-box: view-box;
+        transform-origin: 50% 50%;
+        transition: transform 0.7s ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        main:has(.left:hover) #divide path {
+          transform: translateX(10%);
+        }
+        main:has(.right:hover) #divide path {
+          transform: translateX(-10%);
+        }
+      }
+      a {
+        position: relative;
+        container-type: size;
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        touch-action: manipulation;
+        outline: none;
+        cursor: pointer;
+      }
+      a > * {
+        position: absolute;
+        pointer-events: none;
+      }
+      h2 {
+        width: min(79cqw, 65cqh);
+        height: min(24cqw, 18cqh);
+        top: 15.7%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      h2 svg {
+        width: 100%;
+        height: 100%;
+        stroke: currentColor;
+        stroke-width: 3.3;
+        stroke-linejoin: round;
+        fill-rule: evenodd;
+      }
+      h2 path {
+        transform-origin: 50% 92%;
+        transform-box: fill-box;
+      }
+      h2 path:nth-child(1) {
+        --angle: -4deg;
+        --delay: 0s;
+      }
+      h2 path:nth-child(2) {
+        --angle: 3deg;
+        --delay: 0.055s;
+      }
+      h2 path:nth-child(3) {
+        --angle: -2deg;
+        --delay: 0.11s;
+      }
+      h2 path:nth-child(4) {
+        --angle: 4deg;
+        --delay: 0.165s;
+      }
+      .portrait,
+      .shadow,
+      .cta {
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .portrait {
+        top: 53.5%;
+        width: min(70cqw, 49cqh);
+        aspect-ratio: 1;
+        perspective: 90cqh;
+      }
+      .right .portrait {
+        width: min(81cqw, 58cqh);
+        top: 54.5%;
+      }
+      .float,
+      .face,
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .float,
+      .shadow div {
+        animation: float 4.3s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .right :is(.float, .shadow div) {
+        animation-delay: -1.75s;
+        animation-duration: 4.7s;
+      }
+      .face {
+        transition: transform 0.42s cubic-bezier(0.15, 0.8, 0.24, 1.22);
+      }
+      img {
+        object-fit: contain;
+        transition: transform 0.5s var(--ease);
+      }
+      .left img {
+        background: radial-gradient(circle closest-side, #fa560e 60%, transparent 77%);
+      }
+      .shadow {
+        top: 77.9%;
+        width: min(51cqw, 36cqh);
+        height: 6.7cqh;
+      }
+      .right .shadow {
+        width: min(63cqw, 45cqh);
+      }
+      .shadow div {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(ellipse closest-side, #34113060, #38113729 52%, transparent);
+        filter: blur(3px);
+        animation-name: shade;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(1.1%) rotate(-0.6deg);
+        }
+        50% {
+          transform: translateY(-1.6%) rotate(1deg);
+        }
+      }
+      @keyframes shade {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.98;
+        }
+        50% {
+          transform: scale(0.85);
+          opacity: 0.7;
+        }
+      }
+      .cta {
+        top: 87.6%;
+        letter-spacing: -0.037em;
+        font-size: clamp(16px, min(3.9cqw, 2.35cqh), 28px);
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .cta > span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1em;
+        min-width: 10.8em;
+        height: 3.05em;
+        border: clamp(2px, 0.26cqh, 3px) solid var(--ink);
+        padding: 0 1.3em;
+        background: var(--butter);
+        border-radius: 99px;
+        box-shadow: 0 0.23em 0 var(--ink);
+        transition:
+          transform 0.27s var(--ease),
+          box-shadow 0.25s,
+          background 0.22s;
+      }
+      .cta svg {
+        width: 1.3em;
+        height: 1.3em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.26s var(--ease);
+      }
+      a:focus-visible .cta > span {
+        outline: 3px dashed currentColor;
+        outline-offset: 8px;
+      }
+      .doodles {
+        width: min(92cqw, 73cqh);
+        height: min(65cqw, 48cqh);
+        top: 53.5%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .doodles svg {
+        position: absolute;
+        animation: twinkle 3.8s ease-in-out infinite;
+      }
+      .doodles svg:nth-child(2) {
+        animation-delay: -1.63s;
+      }
+      .doodles svg:nth-child(3) {
+        animation-delay: -1.35s;
+      }
+      .doodles .rays {
+        top: 10%;
+        right: 12%;
+        width: 10.5%;
+        animation-name: wiggle;
+        transform-origin: 8% 90%;
+      }
+      .left .large {
+        width: 7.5%;
+        left: 4%;
+        top: 28%;
+        rotate: -9deg;
+      }
+      .left .small {
+        width: 4.1%;
+        left: 12%;
+        top: 40%;
+      }
+      .left .extra {
+        width: 5%;
+        right: 3%;
+        bottom: 13%;
+        rotate: 13deg;
+      }
+      .right .large {
+        width: 6.5%;
+        left: 1.4%;
+        bottom: 21%;
+        rotate: -12deg;
+      }
+      .right .small {
+        width: 4%;
+        left: 8%;
+        bottom: 16%;
+        rotate: 8deg;
+      }
+      .right .extra {
+        width: 5.7%;
+        right: 2%;
+        bottom: 24%;
+        rotate: 10deg;
+      }
+      .doodles .fly {
+        width: 8.8%;
+        top: 15%;
+        right: 4%;
+        animation-name: buzz;
+        animation-duration: 4.8s;
+      }
+      .fly .wings {
+        animation: flap 0.14s linear alternate infinite;
+        transform-origin: 23px 32px;
+      }
+      @keyframes twinkle {
+        0%,
+        65%,
+        100% {
+          transform: scale(0.85) rotate(-6deg);
+        }
+        76% {
+          transform: scale(1.08) rotate(7deg);
+        }
+        84% {
+          transform: scale(0.96);
+        }
+      }
+      @keyframes wiggle {
+        0%,
+        75%,
+        96%,
+        100% {
+          transform: none;
+        }
+        83% {
+          transform: rotate(-8deg) scale(1.22);
+        }
+        90% {
+          transform: rotate(8deg);
+        }
+      }
+      @keyframes buzz {
+        0%,
+        100% {
+          transform: translate(-4%, 4%) rotate(-10deg);
+        }
+        35% {
+          transform: translate(12%, -18%) rotate(6deg);
+        }
+        68% {
+          transform: translate(-12%, -20%) rotate(-13deg);
+        }
+      }
+      @keyframes flap {
+        to {
+          transform: scaleY(0.5) skewX(-8deg);
+        }
+      }
+      @keyframes cheer {
+        0%,
+        100% {
+          transform: none;
+        }
+        36% {
+          transform: translateY(-9%) rotate(var(--angle)) scaleY(1.06);
+        }
+        68% {
+          transform: translateY(2%) scaleY(0.97);
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        a:hover h2 path {
+          animation: cheer 0.59s var(--delay) ease-out;
+        }
+        a:hover img {
+          transform: translateY(-1%) scale(1.04);
+        }
+        a:hover .cta > span {
+          transform: translateY(-0.21em);
+          box-shadow: 0 0.42em 0 var(--ink);
+          background: #ffe965;
+        }
+        a:hover .cta svg {
+          transform: translateX(0.23em);
+        }
+      }
+      a:active img {
+        transform: scale(1.07, 0.91) translateY(4%);
+        transition-duration: 0.09s;
+      }
+      a:active .cta > span {
+        transform: translateY(0.19em);
+        box-shadow: 0 0.04em 0 var(--ink);
+        transition-duration: 0.09s;
+      }
+      @media (max-aspect-ratio: 9/10) {
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+          min-height: 555px;
+        }
+        #brand {
+          width: clamp(96px, 13vh, 153px);
+          top: max(2%, env(safe-area-inset-top));
+        }
+        #divide::after {
+          inset: calc(50% + 3vw - 1px) 0 0;
+        }
+        #divide svg {
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(90deg);
+          height: 100vw;
+          width: 6vw;
+        }
+        .cta {
+          font-size: clamp(15px, min(4.1cqw, 3.8cqh), 23px);
+        }
+        .cta > span {
+          height: 2.8em;
+          min-width: 10em;
+          gap: 0.82em;
+        }
+        h2 {
+          top: 16.7%;
+          height: 17.1cqh;
+          width: min(77cqw, 60cqh);
+        }
+        .left .portrait,
+        .left .doodles {
+          top: 54.9%;
+        }
+        .right h2 {
+          top: 9.3%;
+        }
+        .right .portrait,
+        .right .doodles {
+          top: 49.8%;
+        }
+        .right .shadow {
+          top: 73%;
+        }
+        .right .cta {
+          top: 84.9%;
+        }
+        .left .cta {
+          top: 88.4%;
+        }
+        .right .portrait {
+          width: min(81cqw, 61cqh);
+        }
+        .right .doodles {
+          width: min(93cqw, 77cqh);
+        }
+      }
+      @media (max-height: 700px) and (max-aspect-ratio: 9/10) {
+        #brand {
+          width: 90px;
+        }
+        .cta {
+          font-size: 14px;
+        }
+        .left .shadow {
+          top: 78.7%;
+        }
+      }
+      @media (max-height: 480px) and (min-aspect-ratio: 9/10) {
+        #brand {
+          width: 94px;
+          top: 3%;
+        }
+        .cta {
+          font-size: 14px;
+        }
+        .cta > span {
+          height: 2.85em;
+        }
+      }
+      @media (min-aspect-ratio: 91/100) and (max-aspect-ratio: 5/4) {
+        h2 {
+          height: 16.2cqh;
+          top: 17.4%;
+        }
+        .portrait {
+          width: 76cqw;
+        }
+        .right .portrait {
+          width: 86cqw;
+        }
+        .right .small {
+          display: none;
+        }
+        .left .small {
+          left: 7%;
+          top: 41%;
+        }
+        .right .large {
+          left: 0;
+          bottom: 24%;
+        }
+        .shadow {
+          top: 75.6%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        a:hover img {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="brand" aria-label="Pamplik">
+        <svg viewBox="0 0 241 63" fill-rule="evenodd" aria-hidden="true">
+          <defs>
+            <g id="wordmark">
+              <path d="M6 48V8H25Q42 8 42 24T25 40H20V48ZM20 19V30H24Q29 30 29 24.4T24 19Z" />
+              <path
+                transform="translate(5)"
+                d="M60 17H72V48H60V45C53 54 39 49 39 33S53 12 60 21ZM56 27C50 27 50 38 56 38S62 27 56 27Z"
+              />
+              <path
+                transform="translate(6)"
+                d="M75 17H87V21C91 15 101 14 105 21C111 12 126 14 126 29V48H113V30C113 26 107 26 107 31V48H94V30C94 26 88 26 88 31V48H75Z"
+              />
+              <path
+                transform="translate(7)"
+                d="M129 17H141V21C150 11 163 19 163 33S149 54 142 45V57H129ZM146 27C140 27 140 38 146 38S152 27 146 27Z"
+              />
+              <path
+                transform="translate(9)"
+                d="M165 7H178V48H165ZM182 20H194V48H182ZM181 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0Z"
+              />
+              <path
+                transform="translate(11)"
+                d="M196 7H208V29L214 17H228L219 31L229 48H214L208 35V48H196Z"
+              />
+            </g>
+          </defs>
+          <g>
+            <use
+              href="#wordmark"
+              stroke="#fffdf5"
+              stroke-linejoin="round"
+              stroke-width="10"
+              fill="#fffdf5"
+            />
+            <use href="#wordmark" stroke="currentColor" stroke-linejoin="round" stroke-width="1.1" />
+            <g class="wink">
+              <ellipse cx="24" cy="24" rx="6.2" ry="6.9" fill="#fffdf5" />
+              <ellipse cx="25.3" cy="25" rx="3.3" ry="4" />
+            </g>
+          </g>
+        </svg>
+      </h1>
+      <div id="divide" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path
+            d="M50 0C8 5.56 8 11.11 50 16.67S92 27.78 50 33.33S8 44.44 50 50S92 61.11 50 66.67S8 77.78 50 83.33S92 94.44 50 100H128V0Z"
+          />
+        </svg>
+      </div>
+      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <defs>
+          <path
+            id="star"
+            d="M26 3Q23 23 4 27Q22 29 24 50Q28 30 47 27Q29 24 26 3Z"
+            fill="#fffdf5"
+            stroke="currentColor"
+            stroke-width="3.3"
+            stroke-linejoin="round"
+          />
+          <path id="arrow" d="M3 13h19m-8-8 8 8-8 8" />
+        </defs>
+      </svg>
+      <a href="zhmyak.html" class="left" aria-label="Жмяк — Потрогать">
+        <h2 aria-label="Жмяк">
+          <svg viewBox="0 0 606 149" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M5 5H55L84 65V5H126V65L154 5H203L162 74L206 144H153L126 91V144H84V91L56 144H3L47 74Z"
+            />
+            <path d="M214 144V5H263L282 64L301 5H351V144H311V73L293 127H271L253 73V144Z" />
+            <path
+              d="M430 144V105H423L405 144H360L387 95C356 74 366 5 417 5H473V144ZM430 38H425Q410 38 410 56Q410 73 425 73H430Z"
+            />
+            <path d="M484 5H527V62L554 5H602L565 72L603 144H553L527 89V144H484Z" />
+          </svg>
+        </h2>
+        <div class="shadow"><div></div></div>
+        <div class="doodles" aria-hidden="true">
+          <svg class="large" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="small" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="extra" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="rays" viewBox="0 0 98 92">
+            <path
+              d="M3 54Q15 14 23 7Q30 1 34 7T28 25L9 58Q0 65 3 54ZM25 64Q55 28 68 23C77 20 84 30 73 37L30 70Q19 76 25 64ZM45 82Q80 66 89 67C96 68 98 79 89 80L47 88Q39 88 45 82Z"
+            />
+          </svg>
+        </div>
+        <div class="portrait">
+          <div class="float">
+            <div class="face">
+              <img src="assets/zhmyak.webp" alt="" draggable="false" width="640" height="640" />
+            </div>
+          </div>
+        </div>
+        <div class="cta">
+          <span
+            >Потрогать <svg viewBox="0 0 26 26" aria-hidden="true"><use href="#arrow" /></svg
+          ></span>
+        </div>
+      </a>
+      <a href="hrum.html" class="right" aria-label="Хрум — Накормить">
+        <h2 aria-label="Хрум">
+          <svg viewBox="0 0 516 149" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 5H51L67 46L84 5H131L94 73L132 144H83L67 101L50 144H2L40 73Z" />
+            <path d="M139 5H192Q248 5 248 56T191 107H182V144H139ZM182 39V74H188Q206 74 206 56T188 39Z" />
+            <path
+              d="M243 5H290L308 65L324 5H369L329 112C319 139 297 152 254 144L259 109Q276 112 285 104Z"
+            />
+            <path d="M375 144V5H424L443 64L462 5H512V144H472V73L454 127H432L414 73V144Z" />
+          </svg>
+        </h2>
+        <div class="shadow"><div></div></div>
+        <div class="doodles" aria-hidden="true">
+          <svg class="large" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="small" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="extra" viewBox="0 0 52 53"><use href="#star" /></svg>
+          <svg class="fly" viewBox="0 0 64 64">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-dasharray="5 8"
+              d="M39 45C119 65 78 116 59 95S103 66 107 135"
+            />
+            <g
+              fill="#fffdf5"
+              stroke="currentColor"
+              stroke-width="3.6"
+              stroke-linejoin="round"
+              class="wings"
+            >
+              <path d="M24 35Q-6 14 9 6Q21 0 24 35M24 35Q26-4 44 9Q58 19 24 35" />
+            </g>
+            <ellipse cx="24" cy="40" rx="19" ry="13" transform="rotate(-12 24 40)" />
+            <circle cx="15" cy="38" r="5.5" fill="#fff" />
+            <circle cx="13" cy="39" r="3" />
+          </svg>
+        </div>
+        <div class="portrait">
+          <div class="float">
+            <div class="face">
+              <img src="assets/hrum.webp" alt="" draggable="false" width="640" height="640" />
+            </div>
+          </div>
+        </div>
+        <div class="cta">
+          <span
+            >Накормить <svg viewBox="0 0 26 26" aria-hidden="true"><use href="#arrow" /></svg
+          ></span>
+        </div>
+      </a>
+    </main>
+    <script>
+      (() => {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const clamp = (x) => Math.max(-1, Math.min(1, x));
+        for (const link of document.querySelectorAll('main a')) {
+          const head = link.querySelector('.face');
+          function reset() {
+            head.style.transform = '';
+          }
+          link.addEventListener('pointermove', (event) => {
+            if (reduced.matches || event.pointerType === 'touch') return;
+            const box = link.getBoundingClientRect();
+            const x = clamp((2 * (event.clientX - box.left)) / box.width - 1);
+            const y = clamp((2 * (event.clientY - box.top)) / box.height - 1);
+            head.style.transform =
+              'translate(' +
+              x * 4 +
+              '%,' +
+              y * 1.6 +
+              '%) rotate(' +
+              x * 4.5 +
+              'deg) rotateX(' +
+              -y * 9 +
+              'deg) rotateY(' +
+              x * 10 +
+              'deg)';
+          });
+          link.addEventListener('pointerleave', reset);
+          link.addEventListener('pointercancel', reset);
+          reduced.addEventListener('change', reset);
+        }
+      })();
+    </script>
+  </body>
+</html>

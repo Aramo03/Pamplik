@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffb7d0" />
+    <title>ХРУМ! — Не корми!</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cellipse cx='30' cy='34' rx='30' ry='21' fill='%2376dc32'/%3E%3Cg fill='white' stroke='%2376dc32' stroke-width='5'%3E%3Ccircle cx='16' cy='19' r='13'/%3E%3Ccircle cx='44' cy='19' r='13'/%3E%3C/g%3E%3Ccircle cx='19' cy='20' r='6'/%3E%3Ccircle cx='41' cy='20' r='6'/%3E%3Cpath d='M18 37q12 17 24 0' stroke='black' stroke-width='4' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="src/hrum/style.css" />
+  </head>
+  <body>
+    <main id="world">
+      <header>
+        <button id="logo" aria-label="Хрум. Сюрприз">
+          <svg viewBox="0 0 190 61" fill="currentColor">
+            <path d="M4 26C-2 7 18-6 31 9 44-6 64 8 58 26 73 48 49 57 31 57S-9 48 4 26Z" />
+            <g fill="white">
+              <ellipse cx="18" cy="20" rx="10.5" ry="11.8" />
+              <ellipse cx="44" cy="20" rx="10.5" ry="11.8" />
+            </g>
+            <ellipse cx="21.5" cy="21" rx="5.9" ry="6.9" />
+            <ellipse cx="40.5" cy="21" rx="5.9" ry="6.9" />
+            <path
+              d="M16 37Q31 48 46 37"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke="#ffb7d0"
+              fill="none"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M68 13h12l4 9 4-9h12l-9 17 9 18H88l-4-10-4 10H68l9-18zm33 0h13q14 0 14 12.5t-15 12.4h-1V48h-11ZM112 22v7q5 0 5-3.5T112 22ZM125 13h12l4 13 3-13h11l-9 27q-3.9 11-17 8l1-9q4 1 5-2zm31 0h12l5 15 5-15h12v35h-10V31l-4 13h-6l-4-13v17h-10Z"
+            />
+          </svg>
+        </button>
+        <nav aria-label="Настройки">
+          <a class="home" href="index.html" title="Обе игры" aria-label="Обе игры"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="2" y="13.4" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="13.4" rx="2.6" width="8.6" height="8.6" /></svg></a
+          ><button id="sound" class="pill" aria-label="Звук" aria-pressed="false">
+            <svg viewBox="0 0 26 26" class="equal">
+              <path d="M3 11v4" />
+              <path d="M8 7v12" />
+              <path d="M13 3v20" />
+              <path d="M18 8v10" />
+              <path d="M23 11v4" />
+            </svg>
+            <span>Звук выкл.</span></button
+          ><button id="help" class="pill round" aria-label="Как играть?" aria-haspopup="dialog">?</button>
+        </nav>
+      </header>
+      <h1 aria-label="Не корми!" id="title"></h1>
+      <div id="message">
+        <span id="say">тащи еду сюда</span>
+        <svg
+          id="arrow"
+          viewBox="0 0 155 75"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 6C18 38 66 68 78 33C84 16 50 15 58 45Q70 77 146 44" />
+          <path d="M122 37l26 6-14 24" />
+        </svg>
+      </div>
+      <svg width="0" height="0" class="defs" aria-hidden="true">
+        <defs>
+          <path
+            id="star"
+            d="M24 3Q22 22 3 24Q21 27 24 45Q27 27 45 24Q26 21 24 3Z"
+            fill="#fffdf1"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linejoin="round"
+          />
+        </defs>
+      </svg>
+      <svg class="spark s1" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <svg class="spark s2" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <svg class="spark s3" viewBox="0 0 48 48"><use href="#star" /></svg>
+      <button id="fly" aria-label="Скормить муху">
+        <svg viewBox="0 0 64 64" overflow="visible">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-dasharray="6.5 9.5"
+          >
+            <path d="M45 36C131 44 141-12 105-4S64 74 132 76Q167 75 192 40" />
+          </g>
+          <g fill="#fffdf4" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" class="wings">
+            <path d="M23 38Q-5 14 10 6 23-1 24 34 M24 34Q32-2 47 8 62 19 24 38" />
+          </g>
+          <ellipse cx="24" cy="40" rx="18" ry="12" transform="rotate(-14 24 40)" fill="currentColor" />
+          <circle cx="16" cy="38" r="4" fill="white" />
+          <circle cx="14" cy="38" r="2.35" />
+        </svg>
+      </button>
+      <div id="floor"></div>
+      <div id="actor">
+        <div id="model">
+          <img draggable="false" id="clay" alt="" src="src/hrum/body.webp" />
+          <canvas id="face"></canvas>
+        </div>
+      </div>
+      <button id="frog" aria-label="Потрогать Хрума"></button>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <footer>
+        <div id="eaten">
+          <div class="countericon">
+            <svg viewBox="0 0 42 42" class="line">
+              <path
+                d="M5 4 8 15q1 4.5 6 3.5l3-.7q5.5-1.6 4-6.5l-3-10M11 2l4 15 5 21M31 38V21h-5C26 9 31 2 35 2v36"
+              />
+            </svg>
+          </div>
+          <div class="total"><span>Съедено</span><strong id="total" aria-live="polite">0</strong></div>
+        </div>
+        <div id="tray" role="group" aria-label="Угощения"></div>
+        <button id="more" title="Сменить угощения" aria-label="Ещё еда">
+          <svg class="line" viewBox="0 0 28 28">
+            <path
+              d="M3 8h1.7c9.2 0 8.9 13 17.3 13h3m-4-4 4 4-4 4M3 21h1.7q4 0 6.8-4.4M16 11q3.1-4 6.2-4H25m-4-4 4 4-4 4"
+            /></svg
+          >Ещё еда
+        </button>
+      </footer>
+      <div id="midnight" hidden>
+        <div class="beads"><i></i><i></i></div>
+        <h2>Ты съел интернет.</h2>
+        <p>И чем теперь займёмся?</p>
+        <button class="big" id="again">Выплюнуть обратно</button>
+      </div>
+    </main>
+    <dialog aria-labelledby="guide">
+      <article>
+        <button id="close" aria-label="Закрыть" class="pill round">
+          <svg class="line" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></svg>
+        </button>
+        <h2 id="guide">Правила обеда</h2>
+        <p>Перетащи угощение к Хруму или просто нажми на него. Можешь и бросить. Язык у него длинный.</p>
+        <p>Нажми <b>«Ещё еда»</b>, чтобы сменить меню. Всего в нём десять сюрпризов.</p>
+        <p>
+          Попробуй угостить его <b>буквой из заголовка</b>. Интересно, что будет, если закончатся все
+          восемь?
+        </p>
+        <p class="keys">1–5 — угощения · N — сменить меню · Пробел — квакнуть</p>
+        <button id="ok" class="big">Накормить</button>
+      </article>
+    </dialog>
+    <script src="src/hrum/crunch-sfx.js"></script>
+    <script src="src/hrum/snacks-a.js"></script>
+    <script src="src/hrum/snacks-b.js"></script>
+    <script src="src/hrum/frog.js"></script>
+    <script src="src/hrum/hrum-fx.js"></script>
+    <script src="src/hrum/hrum.js"></script>
+  </body>
+</html>

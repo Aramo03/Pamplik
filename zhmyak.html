@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c4b0ff" />
+    <title>Жмяк! — Не трогай</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='39' fill='%23ff6414'/%3E%3Cg fill='white'%3E%3Ccircle cx='28' cy='34' r='13'/%3E%3Ccircle cx='53' cy='34' r='12'/%3E%3C/g%3E%3Ccircle cx='31' cy='35' r='7'/%3E%3Ccircle cx='50' cy='35' r='7'/%3E%3Cpath d='M35 55h10' stroke='black' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="src/zhmyak/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <g id="star">
+          <path
+            d="M26 3Q23 23 4 27Q22 29 24 50Q28 30 47 27Q29 24 26 3Z"
+            fill="#fffdf5"
+            stroke="currentColor"
+            stroke-width="3.3"
+            stroke-linejoin="round"
+          />
+        </g>
+        <g id="pointer">
+          <path
+            d="M7.8 16.3V5.1a2.1 2.1 0 0 1 4.2 0v8-3a2 2 0 0 1 4 0v3.6-2.4a2 2 0 1 1 4 0v3.6-2.3a1.96 1.96 0 0 1 3.92.1v5.1c0 4.4-3.05 7.23-7.62 7.23h-1c-3.58 0-5.15-.65-7.45-3.41l-4.8-6.06c-1.7-2.33 1.32-4.34 3.06-2.59l1.69 1.76"
+            fill="none"
+          />
+        </g>
+        <g id="wind">
+          <path
+            d="M3 13h18a4 4 0 1 0-4-4M5 8h5a2.4 2.4 0 1 0-2.4-2.4M6 18h12a3.2 3.2 0 1 1-3.2 3.2"
+            fill="none"
+          />
+        </g>
+        <g id="brush" transform="rotate(-42 14 14)">
+          <path d="M2 9Q2 7 4 7h20q2 0 2 2v10H3.5q-1.5 0-1.5-1.5Z" fill="none" />
+          <path d="M6 12v7m4-7v7m4-7v7m4-7v7m4-7v7" fill="none" />
+        </g>
+        <g id="bolt"><path d="M16.5 2 4.8 15.7H13L11.2 26l12-14h-8.35L16.5 2Z" fill="none" /></g>
+        <g id="dice">
+          <rect x="3.5" y="3.5" width="21" height="21" rx="4.6" fill="none" />
+          <g fill="currentColor" stroke="none">
+            <circle cx="9" cy="9" r="1.75" />
+            <circle cx="19" cy="9" r="1.75" />
+            <circle cx="14" cy="14" r="1.75" />
+            <circle cx="9" cy="19" r="1.75" />
+            <circle cx="19" cy="19" r="1.75" />
+          </g>
+        </g>
+      </defs>
+    </svg>
+    <main id="stage">
+      <header>
+        <div class="brand" aria-label="Жмяк">
+          <svg viewBox="0 0 210 64" role="img" aria-hidden="true">
+            <path
+              d="m31 1 5 9 10-7 1 12 13-2-5 11 10 5-10 7 8 9-12 1 2 12-12-5-5 10-7-10-10 8-1-13-13 2 6-11L0 35l10-8-8-9 13 1-2-12 11 5Z"
+            />
+            <g transform="rotate(12 32 30)">
+              <ellipse cx="26" cy="29" rx="7.2" ry="11" fill="white" />
+              <ellipse cx="41.5" cy="29" rx="7.2" ry="11" fill="white" />
+              <ellipse cx="28" cy="31" rx="3.6" ry="5.8" />
+              <ellipse cx="43.5" cy="31" rx="3.6" ry="5.8" />
+            </g>
+            <path
+              fill-rule="evenodd"
+              d="M69 15h12l6.5 14V15h10v14l6.5-14h12l-9.6 17 9.9 17h-12.7l-6.1-13.5V49h-10V35.5L81 49H68.5l10-17ZM117 49V15h12.3l4.7 15 4.8-15H151v34h-9.9V32.4l-4.4 12.8h-5.6L127 32.5V49ZM167 49v-9.7h-1.2L161 49h-11l6.7-12.2c-7.8-5.2-5.4-21.8 7.3-21.8h13.8v34ZM167 23h-1c-5 0-5 8.4 0 8.4h1ZM181 15h10.8v13.5l6.4-13.5h11.6l-9.1 16 9.3 18h-12.1l-6.1-13.2V49H181Z"
+            />
+          </svg>
+        </div>
+        <nav aria-label="Настройки">
+          <a class="home" href="index.html" title="Обе игры" aria-label="Обе игры"
+            ><svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="2" rx="2.6" width="8.6" height="8.6" />
+              <rect x="2" y="13.4" rx="2.6" width="8.6" height="8.6" />
+              <rect x="13.4" y="13.4" rx="2.6" width="8.6" height="8.6" /></svg
+          ></a>
+          <button id="audio" aria-label="Звук" aria-pressed="false">
+            <svg
+              class="waves"
+              viewBox="0 0 26 26"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <path d="M3 11v4" />
+              <path d="M8 7v12" />
+              <path d="M13 3v20" />
+              <path d="M18 8v10" />
+              <path d="M23 11v4" />
+            </svg>
+            <span>Звук выкл.</span>
+          </button>
+          <button class="circle" id="info" aria-label="Как играть?" aria-haspopup="dialog">?</button>
+        </nav>
+      </header>
+      <h1 aria-label="Не трогай!">
+        <svg id="headline" viewBox="0 0 988 196" preserveAspectRatio="none" aria-hidden="true">
+          <g
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+            fill="currentColor"
+            fill-rule="evenodd"
+          >
+            <path d="M3 36h43v55h23V36h43v155H69v-60H46v60H3Z" />
+            <path d="M122 36h94v36h-51v22h45v34h-45v25h52v38h-95Z" />
+            <path d="M254 36h109v40h-33v115h-44V76h-32Z" />
+            <path
+              d="M371 36h53c37 0 55 17 55 53 0 35-18 53-53 53h-11v49h-44ZM415 71v37h6q15 0 15-18.5T421 71Z"
+            />
+            <path
+              d="M544 33c41 0 59 26 59 80s-18 81-59 81-59-27-59-81 18-80 59-80ZM544 70q-14 0-14 43.5t14 43.5 14-43.5T544 70Z"
+            />
+            <path d="M612 36h92v40h-48v115h-44Z" />
+            <path d="M717 36h64l29 155h-46l-3-25h-26l-3 25h-45ZM748 72l-9 62h18Z" />
+            <path
+              d="M816 36h40v74l30-74h38v155h-40v-74l-30 74h-38ZM833 2h26q0 10 11 10t11-10h26q-1 27-37 27T833 2Z"
+            />
+            <path
+              transform="translate(2 0)"
+              d="M935 36h46l-5 101h-36ZM958 146a24 24 0 1 1 0 48 24 24 0 1 1 0-48Z"
+            />
+          </g>
+        </svg>
+      </h1>
+      <div id="annotation" aria-hidden="true">
+        <div id="words">он кусается</div>
+        <svg
+          id="arrow"
+          viewBox="0 0 156 95"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7C12 58 82 76 85 39C87 16 40 37 65 65Q86 88 147 68" />
+          <path d="M124 56q16 5 26 11-10 9-17 22" />
+        </svg>
+      </div>
+      <svg class="spark" id="star1" viewBox="0 0 52 53" aria-hidden="true"><use href="#star" /></svg>
+      <svg class="spark" id="star2" viewBox="0 0 52 53" aria-hidden="true"><use href="#star" /></svg>
+      <svg class="spark" id="star3" viewBox="0 0 52 53" aria-hidden="true"><use href="#star" /></svg>
+      <svg id="accents" viewBox="0 0 98 92" fill="currentColor" aria-hidden="true">
+        <path
+          d="M3 54 Q15 14 23 7Q30 1 34 7T28 25L9 58Q0 65 3 54ZM25 64Q55 28 68 23C77 20 84 30 73 37L30 70Q19 76 25 64ZM45 82Q80 66 89 67C96 68 98 79 89 80L47 88Q39 88 45 82Z"
+        />
+      </svg>
+      <div id="shadow"></div>
+      <div id="mascot" aria-hidden="true">
+        <div id="body">
+          <div id="core"></div>
+          <img id="still" draggable="false" alt="" />
+          <canvas id="coat"></canvas>
+          <canvas id="tufts"></canvas>
+          <canvas id="face"></canvas>
+        </div>
+      </div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <button id="target" aria-label="Потрогать пушистика"></button>
+      <footer>
+        <div id="timer" aria-label="Время впустую">
+          <svg
+            viewBox="0 0 36 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.55"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="21.5" r="13.7" />
+            <path d="M18 7.5V3m-4 0h8M28 11l3-3" />
+            <path id="hand" d="M18 21.5V13" />
+            <circle fill="currentColor" stroke="none" cx="18" cy="21.5" r="2" />
+          </svg>
+          <div><span>Время впустую</span><time>00:00:00</time></div>
+        </div>
+        <div id="tools" role="group" aria-label="Чем трогать">
+          <button data-tool="grab" aria-pressed="true" aria-keyshortcuts="1">
+            <svg viewBox="0 0 28 28"><use href="#pointer" /></svg>Жмяк
+          </button>
+          <button data-tool="wind" aria-pressed="false" aria-keyshortcuts="2">
+            <svg viewBox="0 0 28 28"><use href="#wind" /></svg>Дуть
+          </button>
+          <button data-tool="comb" aria-pressed="false" aria-keyshortcuts="3">
+            <svg viewBox="0 0 28 28"><use href="#brush" /></svg>Чесать
+          </button>
+          <button data-tool="zap" aria-pressed="false" aria-keyshortcuts="4">
+            <svg viewBox="0 0 28 28"><use href="#bolt" /></svg>Ток
+          </button>
+        </div>
+        <button id="next" aria-label="Другой пушистик" aria-keyshortcuts="N">
+          <svg viewBox="0 0 28 28"><use href="#dice" /></svg><span>Другой</span>
+        </button>
+      </footer>
+    </main>
+    <dialog id="help" aria-labelledby="helptitle">
+      <div class="sheet">
+        <button id="close" class="circle" aria-label="Закрыть">
+          <svg viewBox="0 0 28 28"><path d="m7 7 14 14M21 7 7 21" /></svg>
+        </button>
+        <h2 id="helptitle">Как залипнуть</h2>
+        <p>Выбери инструмент и зажми пушистика. У него свои планы на этот счёт.</p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 28 28"><use href="#pointer" /></svg
+            ><span><b>Жмяк.</b> Потяни и отпусти как рогатку.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 28 28"><use href="#wind" /></svg
+            ><span><b>Дуть.</b> Води вокруг, чтобы менять ветер.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 28 28"><use href="#brush" /></svg
+            ><span><b>Чесать.</b> Проведи по шёрстке туда-сюда.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 28 28"><use href="#bolt" /></svg
+            ><span><b>Ток.</b> Подержи до полного заряда.</span>
+          </li>
+        </ul>
+        <p class="keys">1–4 — инструмент · Пробел — применить · N — другой</p>
+        <button id="play">Всё равно потрогаю</button>
+      </div>
+    </dialog>
+    <script src="src/zhmyak/sfx.js"></script>
+    <script src="src/zhmyak/types.js"></script>
+    <script src="src/zhmyak/fur.js"></script>
+    <script src="src/zhmyak/face.js"></script>
+    <script src="src/zhmyak/effects.js"></script>
+    <script src="src/zhmyak/main.js"></script>
+  </body>
+</html>
